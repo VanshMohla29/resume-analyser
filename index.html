@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111;color:#fff;font-family:sans-serif">
+
+<h2>ATS Resume Analyzer</h2>
+
+<textarea id="resumeText" placeholder="Paste resume..." style="width:100%;height:150px;"></textarea><br><br>
+<button id="analyzeBtn">Analyze</button>
+
+<pre id="result"></pre>
+
+<script>
+document.getElementById("analyzeBtn").addEventListener("click", analyze);
+
+async function analyze() {
+  const resume = document.getElementById("resumeText").value;
+
+  if (!resume) {
+    alert("Paste resume first");
+    return;
+  }
+
+  const res = await fetch("/api/analyze", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ prompt: resume })
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText =
+    JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
